@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}{{ announcement.title }}{% endblock %}
+{% block content %}
+<h1>{{ announcement.title }}</h1>
+
+<p id="announcement-content">
+    <span id="more-text" style="display:none;">{{ announcement.content}}</span>
+</p>
+
+<button id="toggleBtn" class="btn">Read more</button>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const btn = document.getElementById("toggleBtn");
+        const more = document.getElementById("more-text");
+        let expanded = false;
+
+        btn.addEventListener("click", () => {
+            expanded = !expanded;
+            more.style.display = expanded ? "inline" : "none";
+            btn.textContent = expanded ? "Show less" : "Read more";
+        });
+    });
+</script>
+
+<style>
+    .btn {
+        margin-top: 10px;
+        padding: 6px 12px;
+        border: none;
+        background-color: #0077cc;
+        color: white;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+    .btn:hover {
+        background-color: #005fa3;
+    }
+</style>
+{% endblock %}
